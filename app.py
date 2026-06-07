@@ -122,4 +122,4 @@ def create_assignment():
     )
     db.session.add(assignment)
     db.session.commit()
-    return {"message": "Assignment created", "id
+    return {"message": "Assignment created", "id": assignment.id}
