@@ -12,7 +12,7 @@ app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 db = SQLAlchemy(app)
 with app.app_context():
-    db.creat_all()
+    db.create_all()
 
 # Models
 class User(db.Model):
