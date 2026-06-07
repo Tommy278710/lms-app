@@ -11,6 +11,8 @@ app.config['SECRET_KEY'] = os.getenv('SECRET_KEY', 'change-this-in-production')
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 db = SQLAlchemy(app)
+with app.app_context():
+    db.creat_all()
 
 # Models
 class User(db.Model):
