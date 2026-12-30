@@ -48,13 +48,16 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Set the required environment variables before starting the application. Copy the values from `.env.example` into your local environment and replace the sample secret with a long random value.
+Copy `.env.example` to `.env` and replace the sample secret with a long random value. The application loads this file when it starts.
 
-Create the database tables:
+Create the database tables and provision the first administrator account:
 
 ```bash
 flask --app app init-db
+flask --app app create-user --role ADMIN
 ```
+
+The command prompts for the account name, email and password. Use the same command with `--role LECTURER` to create lecturer accounts. Public registration creates student accounts only.
 
 Start the development server:
 
