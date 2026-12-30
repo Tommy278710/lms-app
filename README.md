@@ -1,45 +1,84 @@
 # Learning Management System API
 
-A small Flask application that provides basic learning management functionality for administrators, lecturers and students.
+A Flask API prototype for managing users, courses, assignments and student submissions.
 
-## Current Functionality
+## Current Scope
 
-The application defines data models and API routes for:
+The API currently supports:
 
-- User registration and login
-- Role-based access checks
-- Course creation
-- Assignment creation
-- Student submissions
+- Student account registration
+- Login and logout using Flask sessions
+- Role-restricted course creation
+- Lecturer assignment creation
+- Basic database models for courses, assignments and submissions
+- A health endpoint for checking whether the service is running
+
+Public registration creates student accounts only. Administrator and lecturer accounts must be created through a trusted administrative process.
 
 ## Technology
 
 - Python
 - Flask
 - Flask-SQLAlchemy
-- Werkzeug
-- SQLite by default
-- Gunicorn
+- SQLite for local development
+- Werkzeug password hashing
+- Gunicorn for WSGI hosting
 
 ## Setup
 
-Create and activate a Python virtual environment, then install the dependencies:
+Use Python 3.11 or a compatible supported Python version.
+
+Create a virtual environment and install the dependencies:
 
 ```bash
+python -m venv .venv
+```
+
+On Windows:
+
+```powershell
+.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
-Set a strong secret key before running the application:
+On macOS or Linux:
 
 ```bash
-SECRET_KEY="replace-with-a-long-random-value"
+source .venv/bin/activate
+pip install -r requirements.txt
 ```
 
-Start the Flask application using the entry point in the repository.
+Set the required environment variables before starting the application. Copy the values from `.env.example` into your local environment and replace the sample secret with a long random value.
+
+Create the database tables:
+
+```bash
+flask --app app init-db
+```
+
+Start the development server:
+
+```bash
+flask --app app run
+```
+
+The health endpoint is available at `/health`.
+
+## API Routes
+
+| Method | Route | Purpose |
+|---|---|---|
+| POST | `/register` | Register a student account |
+| POST | `/login` | Start a user session |
+| POST | `/logout` | End the current session |
+| POST | `/admin/add_course` | Create a course as an administrator |
+| POST | `/lecturer/create_assignment` | Create an assignment for an assigned course |
+
+Requests that create or authenticate users should send JSON.
 
 ## Security Notes
 
-This repository is an early application implementation and requires further security work before production use. In particular, configure a secure secret key, validate registration input, restrict role assignment during registration, and review authorization checks for every protected operation.
+This is a learning project, not a production-ready LMS. Before public deployment, add CSRF protection or token-based authentication, database migrations, rate limiting, stronger input validation, audit logging and automated tests. Administrator and lecturer account provisioning also needs a dedicated secure workflow.
 
 ## Repository
 
