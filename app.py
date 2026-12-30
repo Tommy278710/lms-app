@@ -3,6 +3,11 @@
 import functools
 import os
 
+import click
+from dotenv import load_dotenv
+
+load_dotenv()
+
 from flask import Flask, jsonify, request, session
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy.exc import IntegrityError
@@ -223,6 +228,33 @@ def create_assignment():
     db.session.commit()
 
     return jsonify({"message": "Assignment created.", "assignment_id": assignment.id}), 201
+
+
+@app.cli.command("create-user")
+@click.option("--name", prompt=True)
+@click.option("--email", prompt=True)
+@click.option(
+    "--role",
+    type=click.Choice(["ADMIN", "LECTURER"], case_sensitive=False),
+    prompt=True,
+)
+@click.password_option(confirmation_prompt=True)
+def create_user(name, email, role, password):
+    """Create an administrator or lecturer account from the command line."""
+    normalized_email = email.strip().lower()
+
+    if User.query.filter_by(email=normalized_email).first():
+        raise click.ClickException("An account with this email already exists.")
+
+    user = User(
+        name=name.strip(),
+        email=normalized_email,
+        password=generate_password_hash(password),
+        role=role.upper(),
+    )
+    db.session.add(user)
+    db.session.commit()
+    click.echo(f"{role.upper()} account created.")
 
 
 @app.cli.command("init-db")
